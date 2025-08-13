@@ -3,7 +3,6 @@ import { useId } from "react";
 import * as Yup from "yup";
 import { nanoid } from "nanoid";
 import styles from "./ContactForm.module.css";
-import clsx from "clsx";
 
 const ContactFormSchema = Yup.object().shape({
   name: Yup.string()
@@ -41,18 +40,42 @@ export default function ContactForm({ onAdd }) {
         onSubmit={handleSubmit}
         validationSchema={ContactFormSchema}
       >
-        <Form className={styles.contactForm}>
-          <div>
-            <label htmlFor={nameId}>Name</label>
-            <Field className="input" type="text" name="name" id={nameId} />
-            <ErrorMessage name="name" component="span" />
+        <Form className={styles.wrapper}>
+          <div className={styles.inputGroup}>
+            <label htmlFor={nameId} className={styles.label}>
+              Name
+            </label>
+            <Field
+              className={styles.input}
+              type="text"
+              name="name"
+              id={nameId}
+            />
+            <ErrorMessage
+              name="name"
+              component="span"
+              className={styles.error}
+            />
           </div>
-          <div>
-            <label htmlFor={numberId}>Number</label>
-            <Field className="input" type="text" name="number" id={numberId} />
-            <ErrorMessage name="number" component="span" />
+
+          <div className={styles.inputGroup}>
+            <label htmlFor={numberId} className={styles.label}>
+              Number
+            </label>
+            <Field
+              className={styles.input}
+              type="text"
+              name="number"
+              id={numberId}
+            />
+            <ErrorMessage
+              name="number"
+              component="span"
+              className={styles.error}
+            />
           </div>
-          <button className={clsx(styles.button, "button")} type="submit">
+
+          <button className={styles.button} type="submit">
             Add contact
           </button>
         </Form>
